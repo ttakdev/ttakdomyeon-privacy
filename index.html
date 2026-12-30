@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1017">
+<meta name="color-scheme" content="dark">
+<title>개인정보처리방침 · 딱도면</title>
+<meta name="description" content="딱도면 - CAD · DWG · DXF 뷰어 앱의 개인정보처리방침 (시행일 2026-12-30, v1.0.0 기준)">
+<style>
+  :root{
+    --bg:#0B1017;
+    --bg-2:#132030;
+    --card:#101923;
+    --card-2:#152130;
+    --line:#22344A;
+    --line-soft:#1A293A;
+    --text:#DDE7F2;
+    --text-strong:#F5F9FD;
+    --muted:#8FA3B8;
+    --green:#4ADE80;
+    --green-soft:rgba(74,222,128,.10);
+    --green-line:rgba(74,222,128,.38);
+    --cyan:#38BDF8;
+    --radius:18px;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 14px 34px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(rgba(56,189,248,.035) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, rgba(56,189,248,.035) 1px, transparent 1px) 0 0 / 44px 100%,
+      var(--bg);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Roboto","Malgun Gothic","Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.78;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  a{color:#7DD3FC;text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  strong{font-weight:700;color:var(--text-strong);}
+  code{
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    font-size:.9em;
+    background:rgba(56,189,248,.10);
+    border:1px solid rgba(56,189,248,.18);
+    color:#BAE6FD;
+    padding:1px 6px;
+    border-radius:6px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(820px 360px at 88% -12%, rgba(74,222,128,.16), transparent 62%),
+      radial-gradient(620px 320px at -8% 112%, rgba(56,189,248,.14), transparent 62%),
+      linear-gradient(155deg,#0B1017 0%,#132030 56%,#0B1017 100%);
+    border-bottom:1px solid var(--line);
+    color:#F8FAFC;
+    padding:44px 20px 38px;
+  }
+  .hero-inner{max-width:920px;margin:0 auto;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;font-weight:700;
+    color:var(--green);
+    border:1px solid rgba(74,222,128,.42);
+    background:rgba(74,222,128,.08);
+    padding:5px 12px;border-radius:999px;
+  }
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(74,222,128,.8);}
+  .hero h1{
+    margin:16px 0 8px;
+    font-size:clamp(27px,5.4vw,40px);
+    line-height:1.28;
+    letter-spacing:-.02em;
+    font-weight:800;
+    color:#FFFFFF;
+  }
+  .hero p.lead{margin:0;color:#B9C7D8;font-size:clamp(14.5px,2.6vw,16px);max-width:660px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;color:#D5E1EE;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11);
+    padding:6px 12px;border-radius:10px;
+  }
+  .chip b{color:var(--green);font-weight:700;}
+
+  /* ---------- Sticky nav ---------- */
+  .toc{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,16,23,.90);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .toc-scroll{
+    max-width:920px;margin:0 auto;
+    display:flex;gap:6px;
+    overflow-x:auto;
+    padding:10px 16px;
+    scrollbar-width:none;
+  }
+  .toc-scroll::-webkit-scrollbar{display:none;}
+  .toc a{
+    flex:0 0 auto;
+    font-size:13px;font-weight:600;color:#A9BCD1;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.06);
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .toc a:hover{background:var(--green-soft);color:var(--green);border-color:var(--green-line);text-decoration:none;}
+
+  /* ---------- Layout ---------- */
+  main{max-width:920px;margin:0 auto;padding:22px 16px 56px;}
+  .summary{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:0 0 18px;
+    padding:0;
+  }
+  .summary div{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 14px 12px;
+    box-shadow:var(--shadow);
+  }
+  .summary .ico{font-size:18px;line-height:1;}
+  .summary dt{font-size:13.5px;font-weight:700;color:var(--text-strong);margin:6px 0 2px;}
+  .summary dd{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+  section.card{
+    background:linear-gradient(180deg, rgba(21,33,48,.72), rgba(16,25,35,.92));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(18px,3.4vw,28px);
+    margin:0 0 14px;
+    scroll-margin-top:64px;
+  }
+  h2{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 14px;
+    font-size:clamp(18px,3.2vw,21px);
+    font-weight:800;letter-spacing:-.01em;color:var(--text-strong);
+    line-height:1.35;
+  }
+  h2 .num{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:9px;
+    background:#0B1017;color:var(--green);
+    font-size:13px;font-weight:800;
+    border:1px solid var(--green-line);
+  }
+  h3{font-size:15.5px;margin:22px 0 8px;color:var(--text-strong);}
+  p{margin:0 0 12px;}
+  ul,ol{margin:0 0 12px;padding-left:1.35em;}
+  li{margin:5px 0;}
+  li::marker{color:var(--green);font-weight:700;}
+
+  .callout{
+    border:1px solid var(--green-line);
+    background:linear-gradient(180deg, rgba(74,222,128,.11), rgba(74,222,128,.05));
+    border-radius:12px;
+    padding:13px 16px;
+    margin:0 0 14px;
+    font-size:14.5px;
+    color:#D9F7E4;
+  }
+  .callout strong{color:#86EFAC;}
+  .note{
+    border-left:4px solid var(--cyan);
+    background:rgba(56,189,248,.07);
+    border-radius:0 12px 12px 0;
+    padding:12px 14px;
+    margin:0 0 14px;
+    font-size:14.5px;
+    color:#C9E6F7;
+  }
+  .note strong{color:#7DD3FC;}
+  .muted{color:var(--muted);font-size:13.5px;}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{
+    margin:4px 0 16px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:rgba(11,16,23,.55);
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;}
+  thead th{
+    background:#0E1722;
+    color:#E2EEF9;
+    text-align:left;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.01em;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  tbody td{
+    padding:11px 12px;
+    border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+    color:#CBD8E6;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{color:var(--text-strong);font-weight:600;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    max-width:920px;margin:0 auto;
+    padding:0 16px 48px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .foot-card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:linear-gradient(160deg,#0E1722,#132030);
+    padding:18px 20px;
+    display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;
+  }
+  .foot-card b{color:var(--text-strong);}
+  .foot-card a{font-weight:600;}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:640px){
+    .summary{grid-template-columns:repeat(2,1fr);}
+    thead{display:none;}
+    table,tbody,tr,td{display:block;width:100%;}
+    tr{border-bottom:1px solid var(--line);padding:6px 0;}
+    tr:last-child{border-bottom:none;}
+    tbody td{border-bottom:none;padding:5px 12px;}
+    tbody td:first-child{padding-top:10px;color:var(--green);}
+    tbody td[data-label]::before{
+      content:attr(data-label);
+      display:block;
+      font-size:11.5px;
+      font-weight:700;
+      color:var(--muted);
+      margin-bottom:1px;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">PRIVACY POLICY</span>
+    <h1>딱도면 개인정보처리방침</h1>
+    <p class="lead">딱도면 - CAD · DWG · DXF 뷰어 앱은 외부 서버를 운영하지 않으며, 도면 파일과 이용 기록은 이용자 기기 안에서만 처리됩니다.</p>
+    <div class="meta">
+      <span class="chip"><b>시행일</b> 2026년 12월 30일</span>
+      <span class="chip"><b>버전</b> v1.0.0</span>
+      <span class="chip"><b>패키지</b> com.ttakdomyeon.app</span>
+      <span class="chip"><b>개발자</b> ttakdev</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="toc-scroll">
+    <a href="#s1">1 개요</a>
+    <a href="#s2">2 수집 정보</a>
+    <a href="#s3">3 앱 권한</a>
+    <a href="#s4">4 기기 내 저장</a>
+    <a href="#s5">5 원본 파일 삭제</a>
+    <a href="#s6">6 광고·분석·결제</a>
+    <a href="#s7">7 제3자</a>
+    <a href="#s8">8 외부 링크</a>
+    <a href="#s9">9 아동</a>
+    <a href="#s10">10 권리·삭제</a>
+    <a href="#s11">11 보관·파기</a>
+    <a href="#s12">12 안전성</a>
+    <a href="#s13">13 변경</a>
+    <a href="#s14">14 문의처</a>
+  </div>
+</nav>
+
+<main>
+  <dl class="summary" aria-label="핵심 요약">
+    <div><span class="ico" aria-hidden="true">🔒</span><dt>서버 없음</dt><dd>회원가입·로그인 없이 바로 사용</dd></div>
+    <div><span class="ico" aria-hidden="true">📱</span><dt>기기 내 저장</dt><dd>도면 캐시·시점·레이어·즐겨찾기는 기기 안에만</dd></div>
+    <div><span class="ico" aria-hidden="true">📂</span><dt>고른 파일만 접근</dt><dd>시스템 파일 선택기로 이용자가 직접 선택</dd></div>
+    <div><span class="ico" aria-hidden="true">🛡️</span><dt>광고·분석 도구 없음</dt><dd>광고 SDK·추적 도구·결제 기능 미포함</dd></div>
+  </dl>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>개요</h2>
+    <ul>
+      <li><strong>앱 이름</strong>: 딱도면 - CAD · DWG · DXF 뷰어</li>
+      <li><strong>패키지명</strong>: <code>com.ttakdomyeon.app</code> (v1.0.0)</li>
+      <li><strong>개발자</strong>: ttakdev (개인 개발자)</li>
+      <li><strong>문의 이메일</strong>: <a href="mailto:kmjpkpk1@gmail.com">kmjpkpk1@gmail.com</a></li>
+      <li><strong>시행일</strong>: 2026년 12월 30일</li>
+    </ul>
+    <p>딱도면 개발자(이하 "개발자")는 모바일 애플리케이션 <strong>"딱도면 - CAD · DWG · DXF 뷰어"</strong>(패키지명 <code>com.ttakdomyeon.app</code>, 이하 "앱")의 개인정보처리방침을 다음과 같이 공개합니다. 본 방침은 「개인정보 보호법」 제30조 및 Google Play 사용자 데이터 정책이 요구하는 사항을 따르며, 앱이 어떤 정보를 다루고 다루지 않는지 투명하게 알려 드립니다.</p>
+    <p>개발자는 <strong>외부 서버를 운영하지 않으며</strong>, 회원가입·로그인·계정이 없습니다. 앱은 이용자의 개인정보를 <strong>수집·전송·제3자 제공하지 않습니다.</strong> 도면 파일의 열기·해석·표시는 모두 <strong>이용자 기기 안에서만</strong> 이루어집니다.</p>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>개발자가 수집하는 개인정보</h2>
+    <div class="callout"><strong>없음.</strong> 앱은 어떤 개인정보도 개발자에게 수집·전송·제3자 제공하지 않습니다.</div>
+    <ul>
+      <li>이름, 이메일, 전화번호, 주소, 연락처, 위치, 사진, 기기 식별자 등 <strong>어떤 개인정보도 개발자에게 수집·전송되지 않습니다.</strong></li>
+      <li>개발자의 서버가 존재하지 않으므로, 개발자가 보관하거나 열람할 수 있는 이용자 데이터가 없습니다.</li>
+      <li>앱은 도면 파일과 이용 기록을 외부로 자동 전송하지 않으며, 계정·사용 로그를 만들지 않습니다.</li>
+      <li>앱은 회원가입·로그인·채팅·사용자 간 소통 기능이 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>앱 권한</h2>
+    <p>앱은 Android 매니페스트에 <strong><code>INTERNET</code> 권한만</strong> 선언합니다. 전체 저장소 접근 권한(<code>MANAGE_EXTERNAL_STORAGE</code> 등)은 선언하지 않으며, 카메라·마이크·위치·연락처 권한도 요청하지 않습니다.</p>
+    <ul>
+      <li><strong>도면 파일·폴더 접근</strong>: Android 시스템 파일 선택기(<code>ACTION_OPEN_DOCUMENT_TREE</code> / <code>ACTION_VIEW</code>)를 통해 <strong>이용자가 직접 고르거나 다른 앱에서 "딱도면으로 열기"로 전달한 파일·폴더만</strong> 기기 안에서 처리합니다.</li>
+      <li>이용자가 고른 도면 폴더에 대해서는 이후에도 다시 열 수 있도록 안드로이드의 폴더 접근 허용(지속 가능한 URI 권한)만 기기에 저장하며, 앱 안에서 <strong>연결 해제</strong>로 언제든지 취소할 수 있습니다.</li>
+      <li><code>INTERNET</code> 권한은 앱 본체(화면·도면 엔진)가 기기 안에 함께 포함되어 동작하기 위한 선언이며, 앱은 도면 파일이나 이용 기록을 외부로 전송하지 않습니다.</li>
+      <li>어떤 권한을 허용하지 않더라도 도면 열기·표시 등 앱의 기본 기능은 파일 선택기를 통해 정상적으로 사용할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>기기에 저장되는 데이터 (외부 전송 없음)</h2>
+    <p>앱은 기능 제공을 위해 아래 정보를 <strong>이용자 기기 안의 앱 저장소(IndexedDB · localStorage · SharedPreferences)</strong>에만 저장합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>저장 항목</th><th>내용</th><th>저장 위치</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>도면 보관함(캐시)</td>
+            <td data-label="내용">최근에 연 도면 파일과 파일명·크기·연 시각·즐겨찾기(★) 여부, 도면별 마지막 시점·숨긴 레이어·배경 설정 (최대 10개 · 총 500MB · 파일당 150MB)</td>
+            <td data-label="저장 위치">기기 안 <code>IndexedDB</code> (<code>ttakdomyeon-local</code>)</td>
+          </tr>
+          <tr>
+            <td>도면 폴더 즐겨찾기 (Android)</td>
+            <td data-label="내용">"도면 폴더" 목록에서 이용자가 ★ 표시한 파일의 URI 목록</td>
+            <td data-label="저장 위치">기기 안 <code>localStorage</code> (<code>ttakdomyeon.folder.favorites</code>)</td>
+          </tr>
+          <tr>
+            <td>연결된 도면 폴더 (Android)</td>
+            <td data-label="내용">이용자가 선택한 폴더의 URI·이름</td>
+            <td data-label="저장 위치">기기 안 앱 저장소(<code>SharedPreferences</code>)</td>
+          </tr>
+          <tr>
+            <td>앱 설정</td>
+            <td data-label="내용">이 기기 자동 저장 켜기/끄기 등 앱 사용 설정</td>
+            <td data-label="저장 위치">기기 안 <code>localStorage</code> (<code>ttakdomyeon:autoSave</code> 등)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>기기 내 저장은 외부로 전송되지 않으며</strong>, 앱을 삭제하거나 기기 설정에서 앱 데이터를 삭제하면 함께 삭제됩니다. 별도의 서버 백업은 없습니다. 기기에 남아 있는 원본 도면 파일은 앱을 삭제해도 삭제되지 않습니다.</div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>도면 파일 접근과 원본 파일 삭제</h2>
+    <ul>
+      <li>앱은 이용자가 고른 파일과 폴더 안의 <code>.dwg</code> / <code>.dxf</code> 도면을 <strong>기기 안에서만</strong> 읽어 표시하며, 도면 내용을 외부로 전송하지 않습니다.</li>
+      <li><strong>원본 파일 삭제</strong>: Android 앱의 "도면 폴더" 목록에서 이용자가 삭제(×)를 선택하고 <strong>확인 창에서 삭제를 승인한 경우에만</strong> Android 문서 삭제 API(<code>DocumentsContract.deleteDocument</code>)로 해당 원본 파일을 삭제합니다. 삭제는 되돌릴 수 없으며, 파일을 제공한 저장소(문서 제공자)가 삭제를 허용하지 않으면 앱은 삭제하지 않고 안내만 표시합니다.</li>
+      <li>보관함(최근 도면) 목록에서 항목을 빼는 것은 <strong>앱 내부 저장 목록에서만</strong> 제거하며, 기기에 있는 원본 파일은 유지됩니다.</li>
+      <li>앱은 이용자 몰래 파일을 생성·수정·삭제하거나 다른 곳으로 복사하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>광고·분석·결제 도구 없음</h2>
+    <div class="callout"><strong>현재 버전(v1.0.0)은 광고 SDK(AdMob 등), 분석·추적 도구, 결제 기능을 포함하지 않습니다.</strong></div>
+    <ul>
+      <li>앱에는 Google AdMob 등 <strong>광고 SDK가 포함되어 있지 않으며</strong>, 광고 ID를 요청하거나 광고를 표시하지 않습니다.</li>
+      <li>앱 사용 현황을 수집하는 <strong>분석·추적 도구(예: Firebase Analytics, Crashlytics 등)를 사용하지 않습니다.</strong> 앱이 자체적으로 수집하는 사용 통계도 없습니다.</li>
+      <li>인앱 결제·구독·후원 등 <strong>결제 기능이 없습니다.</strong></li>
+      <li>추후 광고·분석·결제 등 새로운 기능이 추가되어 데이터 처리 내용이 바뀌는 경우, <strong>시행일 7일 전부터</strong> 본 방침과 Google Play 스토어 등록정보를 통해 미리 고지하고, 시행일과 Google Play 데이터 보안 신고를 함께 갱신합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s7">
+    <h2><span class="num">7</span>제3자 제공 · 처리 위탁 · 국외 이전</h2>
+    <ul>
+      <li>개발자는 이용자의 개인정보를 <strong>제3자에게 제공·판매·공유하거나 처리를 위탁하지 않습니다.</strong></li>
+      <li>국외로 이전되는 개인정보가 <strong>없습니다.</strong></li>
+      <li>앱은 외부 서버와 통신하지 않으므로, 제3자가 앱을 통해 이용자 정보를 수집하는 일이 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s8">
+    <h2><span class="num">8</span>외부 링크</h2>
+    <ul>
+      <li>앱의 정보(i) 창에는 개발자의 다른 앱 안내(<strong>딱공수 - 공수계산기·실수령 계산</strong>), 개발자의 유튜브 채널(<strong>현장꿀팁연구소</strong>) 링크와 오픈소스 소스 코드 저장소(GitHub) 링크가 있습니다.</li>
+      <li>이 링크를 누르면 기기의 <strong>외부 브라우저 또는 해당 앱(Google Play, YouTube, GitHub 등)</strong>으로 이동합니다. 앱은 링크를 여는 과정에서 이용자의 개인정보를 해당 서비스에 전달하지 않습니다.</li>
+      <li>외부 서비스로 이동한 뒤에는 <strong>각 서비스의 개인정보처리방침과 이용 약관</strong>이 적용됩니다. (예: Google 개인정보처리방침 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>, YouTube 약관 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">youtube.com/t/terms</a>, GitHub 개인정보 안내 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">docs.github.com</a>)</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s9">
+    <h2><span class="num">9</span>아동의 개인정보</h2>
+    <ul>
+      <li>앱은 <strong>만 14세 미만 아동을 대상으로 하지 않으며</strong>, 아동의 개인정보를 의도적으로 수집하지 않습니다.</li>
+      <li>애초에 개인정보를 수집하지 않고, 회원가입·로그인·채팅·사용자 간 소통 기능이 없으며, 아동을 겨냥한 콘텐츠나 광고를 포함하지 않습니다.</li>
+      <li>만 14세 미만 아동이 앱을 사용하는 경우 보호자의 지도하에 사용해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s10">
+    <h2><span class="num">10</span>이용자의 권리 및 데이터 삭제 방법</h2>
+    <ul>
+      <li>앱의 모든 기록은 기기에만 있으므로, 이용자는 아래 방법으로 <strong>언제든지 직접</strong> 데이터를 확인·삭제할 수 있습니다.
+        <ul>
+          <li><strong>보관함 항목 삭제</strong>: 보관함에서 항목의 × 버튼으로 앱 내 저장 항목 삭제 (기기의 원본 도면은 유지)</li>
+          <li><strong>보관함 전체 삭제</strong>: 정보(i) 창 → "저장된 파일 모두 지우기" (확인 창 거침)</li>
+          <li><strong>도면 폴더 연결 해제</strong>: "도면 폴더" → "연결 해제" (저장된 폴더 접근 권한 취소)</li>
+          <li><strong>원본 파일 삭제</strong>: "도면 폴더" 목록에서 × 선택 후 확인 창에서 승인한 경우에만 Android 문서 삭제 API로 삭제</li>
+          <li><strong>전체 삭제</strong>: 기기 <strong>설정 → 애플리케이션 → 딱도면 → 저장공간 → 데이터 삭제</strong>, 또는 <strong>앱 삭제</strong></li>
+        </ul>
+      </li>
+      <li>개발자가 보관하는 개인정보가 없으므로, 개발자에게 별도의 열람·정정·삭제를 요청할 대상이 없습니다. 문의가 있으시면 제14항의 연락처로 연락해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s11">
+    <h2><span class="num">11</span>보관 기간 및 파기</h2>
+    <ul>
+      <li><strong>기기 내 데이터</strong>: 이용자가 앱을 사용하는 동안 기기에 보관되며, 앱 삭제 또는 앱 데이터 삭제 시 즉시 파기됩니다.</li>
+      <li><strong>기기에 있는 원본 도면 파일</strong>: 이용자의 파일이므로 앱 삭제로 삭제되지 않으며, 이용자가 파일 관리 앱 또는 앱의 원본 삭제 기능(확인 창 승인 시)으로 직접 삭제합니다.</li>
+      <li><strong>개발자가 별도로 보관하는 데이터</strong>: 없음.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s12">
+    <h2><span class="num">12</span>안전성</h2>
+    <ul>
+      <li>앱은 자체 서버와 통신하지 않고, 도면 파일의 해석(DWG → DXF 변환 포함)·표시·측정 등 <strong>모든 처리가 기기 안에서</strong> 이루어집니다.</li>
+      <li>앱 본체(화면·도면 엔진·글꼴)는 앱 안에 포함되어 있어 <strong>인터넷 연결 없이도</strong> 도면을 열 수 있습니다.</li>
+      <li>앱은 파일에 접근할 때 Android 시스템 파일 선택기를 사용하며, 전체 저장소 접근 권한을 요구하지 않습니다.</li>
+      <li>앱에서 외부로 전송되는 이용자 데이터가 없으므로, 전송 구간 암호화 등 전송 정보 보호가 필요한 개인정보 처리도 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s13">
+    <h2><span class="num">13</span>개인정보처리방침의 변경</h2>
+    <ul>
+      <li>이 개인정보처리방침은 법령·서비스·기능 변경에 따라 개정될 수 있습니다.</li>
+      <li>변경 시 <strong>시행일 7일 전부터</strong> 앱 내 공지 또는 Google Play 스토어 등록정보를 통해 고지합니다.</li>
+      <li>중요한 변경(예: 광고 도입, 분석 도구 추가 등 데이터 처리 내용의 변경)이 있는 경우 시행일과 변경 내용을 명확히 표시하며, 본 방침의 시행일과 Google Play 데이터 보안 신고를 함께 갱신합니다.</li>
+      <li>개정 이력은 이 페이지와 저장소(GitHub)의 변경 기록으로 확인할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s14">
+    <h2><span class="num">14</span>문의처</h2>
+    <ul>
+      <li><strong>개발자</strong>: ttakdev (개인 개발자)</li>
+      <li><strong>문의 이메일</strong>: <a href="mailto:kmjpkpk1@gmail.com">kmjpkpk1@gmail.com</a></li>
+      <li>문의 시 Google Play 스토어에 등록된 개발자 연락처를 통해서도 연락하실 수 있습니다.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-card">
+    <span><b>딱도면 - CAD · DWG · DXF 뷰어</b> · 패키지 <code>com.ttakdomyeon.app</code> · v1.0.0</span>
+    <span>시행일 2026년 12월 30일 · <a href="mailto:kmjpkpk1@gmail.com">kmjpkpk1@gmail.com</a></span>
+  </div>
+  <p class="muted" style="margin-top:12px;">* 본 방침은 2026년 12월 30일부터 시행됩니다.</p>
+</footer>
+
+</body>
+</html>
